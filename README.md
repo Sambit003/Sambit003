@@ -1,27 +1,132 @@
-<h1 align="center">Hi 👋, I'm Sambit Chakraborty</h1>
-<h3 align="center">ML Engineer with a solid knowledge of Backend Development, DevOps, Metaprogramming and System Programming</h3>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img alt="Sambit Chakraborty — Machine Learning Engineer at SuperAlign" src="./assets/hero-dark.svg" width="100%" />
+  </picture>
+</p>
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=Sambi003&label=Profile%20views&color=0e75b6&style=flat" alt="Sambit003" /> </p>
+<p align="center">
+  <a href="https://superalign.ai"><img src="https://img.shields.io/badge/SuperAlign-ML_Engineer-C46333?style=flat-square&labelColor=1C1815" alt="SuperAlign" /></a>
+  <a href="https://www.linkedin.com/in/sambit-chakraborty-509343248"><img src="https://img.shields.io/badge/LinkedIn-Sambit_Chakraborty-2B241F?style=flat-square&labelColor=1C1815" alt="LinkedIn" /></a>
+  <a href="https://huggingface.co/sambitchakhf03"><img src="https://img.shields.io/badge/Hugging_Face-@sambitchakhf03-2B241F?style=flat-square&labelColor=1C1815" alt="Hugging Face" /></a>
+  <a href="https://x.com/SambitChakrabo8"><img src="https://img.shields.io/badge/X-@SambitChakrabo8-2B241F?style=flat-square&labelColor=1C1815" alt="X" /></a>
+  <a href="mailto:smbtchakraborty@gmail.com"><img src="https://img.shields.io/badge/Email-smbtchakraborty@gmail.com-2B241F?style=flat-square&labelColor=1C1815" alt="Email" /></a>
+</p>
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=Sambit003" alt="Sambit003" /></a> </p>
+---
 
-- 🔭 I’m currently working on [keyshade](https://github.com/keyshade-xyz)
+### Now
 
-- 🌱 I’m currently learning **TO STAY FOCUSSED**
+- **Machine Learning Engineer at [SuperAlign](https://superalign.ai) (PureML Pvt Ltd)** — building up the R&D team and leading language model architecture, inference engines, and end-to-end fault-tolerant ML systems in Hyderabad.
+- **Close to the metal** — I like working within explicit hardware budgets, cache locality, memory, and I/O constraints, keeping systems simple, benchmarked, and deterministic across **C++20**, **Rust**, **Go**, and **Python**.
+- **Off the clock** — building **[Algoat](https://github.com/Sambit003/algoat)** and **[Go-Share](https://github.com/Sambit003/go-share)**, reading *Wuthering Heights*, and easily lured by pour-over coffee, pizza, Kolkata-style phuchka, or a free GPU cluster + system design whiteboard.
 
-- 👨‍💻 All of my projects are available at [https://github.com/Sambit003?tab=repositories](https://github.com/Sambit003?tab=repositories)
+---
 
-- 💬 Ask me about **React.js, Javascript, Typescript, Java, Spring, C++**
+### Selected Builds
 
-- 📫 How to reach me **smbtchakraborty@gmail.com**
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/Sambit003/algoat">Algoat</a></strong> &nbsp;<code>C++20 · Python · Go</code><br/><br/>
+      Cross-language algorithmic core where you pass a span of data and compile-time policies or a single <code>O(N)</code> trait pass pick the fastest kernel under the hood.<br/><br/>
+      <sub>20+ sorting routines · branchless Batcher networks (N ≤ 16) · ~2.1× float16 counting sort · ~23.9× bool sort · Eytzinger search trees · AVX2 LBVH · lock-free queues via zero-copy <code>nanobind</code> · <code>pip install algoat</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/Sambit003/go-share">Go-Share</a></strong> &nbsp;<code>Go · PQ-TLS 1.3 · WebDAV</code><br/><br/>
+      Single static binary with zero runtime dependencies turning your LAN into an encrypted file mesh with an embedded air-gapped web portal.<br/><br/>
+      <sub>Hybrid Post-Quantum TLS 1.3 (ML-KEM + FIPS 204 ML-DSA-87) · 3-tier Dual-CA LAN PKI · mDNS + QR pairing · O(1) RAM streaming ZIP/media · RFC 4918 WebDAV · volatile AES-256-GCM RAM clipboard</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/Sambit003/dotfiles-agentic">dotfiles-agentic</a></strong> &nbsp;<code>Ghostty · Zsh · PowerShell 7</code><br/><br/>
+      Cross-OS terminal workspace for macOS, Linux, WSL2, and Windows engineered for both interactive sessions and coding-agent subshells.<br/><br/>
+      <sub>Shared Ghostty 1.4+ / libghostty defaults · Atuin SQLite history · fzf-tab previews · parallel Git worktree helpers · <code>&lt;10ms</code> fast path for non-interactive agent shells</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/Sambit003/rust_tutorial">rust_tutorial</a></strong> &nbsp;<code>Rust · Cargo</code><br/><br/>
+      Small, self-contained runnable Cargo exercises designed to flatten Rust's ownership, borrowing, lifetime, and trait learning curve without hiding how the compiler thinks.<br/><br/>
+      <sub>Standalone modules · zero framework boilerplate · focused on idiomatic systems patterns</sub>
+    </td>
+  </tr>
+</table>
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=Sambit003&" alt="Sambit Chakraborty - Sambit003" /></p>
+<sub>
+  <strong>Upstream &amp; Open Source:</strong>
+  <a href="https://github.com/PHPOffice/PHPWord">PHPWord</a> (Epub3 &amp; WPS Writers — <a href="https://github.com/PHPOffice/PHPWord/pull/2724">#2724</a>, <a href="https://github.com/PHPOffice/PHPWord/pull/2769">#2769</a>) ·
+  <a href="https://github.com/keyshade-xyz/keyshade">Keyshade</a> &amp; <a href="https://github.com/keyshade-xyz/keyshade-mcp">keyshade-mcp</a> ·
+  <a href="https://github.com/Sambit003/go-ffi">go-ffi</a> (c-shared Go via Python ctypes) ·
+  .NET Foundation Roslyn Compiler (EMIT IL &amp; C# v11 IntelliSense)
+</sub>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.android.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original-wordmark.svg" alt="android" width="40" height="40"/> </a> <a href="https://aws.amazon.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/> </a> <a href="https://azure.microsoft.com/en-in/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="azure" width="40" height="40"/> </a> <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="bash" width="40" height="40"/> </a> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.electronjs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/electron/electron-original.svg" alt="electron" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://heroku.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/heroku/heroku-icon.svg" alt="heroku" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.jenkins.io" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="jenkins" width="40" height="40"/> </a> <a href="https://kubernetes.io" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="kubernetes" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://www.photoshop.com/en" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-line.svg" alt="photoshop" width="40" height="40"/> </a> <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://reactnative.dev/" target="_blank" rel="noreferrer"> <img src="https://reactnative.dev/img/header_logo.svg" alt="reactnative" width="40" height="40"/> </a> <a href="https://redux.js.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg" alt="redux" width="40" height="40"/> </a> <a href="https://spring.io/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/springio/springio-icon.svg" alt="spring" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="tailwind" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> </p>
+---
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=Sambit003&show_icons=true&locale=en&layout=compact" alt="Sambit003" /></p>
+### Experience
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=Sambit003&show_icons=true&locale=en" alt="Sambit003" /></p>
+| Role | Organization | Highlights | Period |
+| :--- | :--- | :--- | :--- |
+| **Machine Learning Engineer** | **PureML (SuperAlign)** | Leading LLM R&D architecture, inference, and systems | `2026 — Now` |
+| **Trainee Programmer — Tools & QA** | **Bitwise Solutions** | Cut automation costs **74.2%**, offloaded Spring Boot hot paths to **Rust via Java FFI**, led **AWS EKS** migration | `2025 — 2026` |
+| **Generative AI Engineer** | **Soul AI** | Lifted Science & Engineering LM pre-training **+78%** via DPO, boosted benchmarks **+53.68%** via RLHF, built **ONNX** edge port | `2024 — 2025` |
+| **AI/ML Engineer (Founding)** | **TrainingMug** | Raised engagement **~68%** with GenAI, scaled **1M+ user** Pub-Sub microservice, automated continuous LLM fine-tuning | `2023 — 2024` |
+| **Research Engineer (Intern)** | **IIT Patna — NLP Lab** | Built a **Rust inference engine** and Python–Rust bindings for distributed GPU cluster training | `Aug — Oct 2023` |
+| **Lead Backend Engineer (Founding)** | **Interiorkart** | Architected **Go + gRPC** microservices, GitLab CI/CD with Podman, Kubernetes/OpenShift on OpenStack | `2022 — 2023` |
+| **Systems Software Engineer** | **.NET Foundation** | Optimized **Roslyn Compiler EMIT** IL bytecode generation and built C# v11 IntelliSense support | `Jun — Oct 2022` |
 
-[![Sambit's Holopin Board](https://holopin.me/sambit_ckbt)](https://holopin.io/@sambit_ckbt)
+---
+
+### Telemetry
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
+    <img alt="Live GitHub Telemetry for Sambit003" src="./assets/stats-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="right">
+  <sub>Self-hosted SVG rendered daily via <a href="./scripts/generate_stats.py"><code>scripts/generate_stats.py</code></a> &amp; <a href="./.github/workflows/update-stats.yml">GitHub Actions</a>.</sub>
+</p>
+
+---
+
+### Research & Publications
+
+- **[A Novel Lightweight Language Model Architecture with Flexible Parameters](https://www.researchgate.net/publication/381688641_A_Novel_Lightweight_Language_Model_Architecture_with_Flexible_Parameters)** — `Jul 2024` · Scopus Indexed · **Patented**
+- **[An Approach to Develop Cerebra-Vascular-Haemato-Cardiac Detector using Machine Learning Techniques](https://www.researchgate.net/publication/383207608_An_Approach_to_Develop_Cerebra-Vascular-Haemato-Cardiac_Detector_using_Machine_Learning_Techniques)** — `Aug 2024` · Scopus Indexed · **Copyrighted**
+- **[Re-analyzing The Graph Sampling Algorithm Towards Optimum Solution Using BFS](https://www.ijaresm.com/re-analyzing-the-graph-sampling-algorithm-towards-optimum-solution-using-bfs)** — `Aug 2022` · IJARESM
+
+<sub>
+  <strong>Recognition:</strong> JIS Samman (Best Research Initiative) · SIH'23 Finalist · Intel OneAPI Student Ambassador · Streamlit Student Ambassador · Keploy Fellow · Google DSC AI/ML Lead (mentored 400+ students)
+</sub>
+
+---
+
+### Stack
+
+| Domain | Primary | Working |
+| :--- | :--- | :--- |
+| **Languages** | `Rust` · `C/C++` · `Python` · `Go` · `TypeScript` | Java, C#, JavaScript, PHP, Bash, PowerShell, Scala, Ruby, Perl, D |
+| **AI / ML & Inference** | `PyTorch` · `JAX` · `CUDA` · `Triton` · `ONNX` · `Transformers` · `DSPy` · `Qdrant` | Accelerate, TensorFlow, OpenCV, Kubeflow, MLflow, WandB, DVC |
+| **Data & Backend** | `Apache Kafka` · `Apache Flink` · `PyArrow` · `FastAPI` · `gRPC` · `PostgreSQL` | GraphQL, Spring Boot, Django, NestJS, RabbitMQ, WebSockets, Next.js |
+| **Cloud & Infra** | `AWS` · `Docker` · `Kubernetes` · `Terraform / OpenTofu` · `GitHub Actions` | Azure, GCP, Podman, GitLab CI, Jenkins, Ansible |
+
+<details>
+<summary><strong>Engineering Principles</strong> — how I approach systems</summary>
+<br/>
+
+1. **Scope hardware budgets before picking tools** — map memory ceilings, compute budgets, and scaling limits on a whiteboard first, keeping each component swappable.
+2. **Map failure modes alongside the vertical slice** — build a thin end-to-end prototype and enumerate backpressure, edge cases, and degraded paths before interfaces harden.
+3. **Measure memory and I/O from day one** — keep allocations, cache locality, and I/O paths in the design from the start; back every non-trivial change with a reproducible benchmark.
+4. **Keep it simple, deterministic, and surge-ready** — ship when the system is still easy to reason about, predictable under load, and handles the first real traffic spike cleanly.
+
+</details>
+
+---
+
+<p align="center">
+  <sub>Hyderabad, India · English · Hindi · Bengali (Native) · <a href="mailto:smbtchakraborty@gmail.com">Say hello</a></sub>
+</p>

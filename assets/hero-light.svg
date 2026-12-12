@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" fill="none" role="img" aria-label="Sambit Chakraborty — Machine Learning Engineer at SuperAlign">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#C46333" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#C46333" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#FAF6F0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#D5C8BA" opacity="0.7"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C46333"/>
+      <stop offset="100%" stop-color="#C46333" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0.5" y="0.5" width="879" height="259" rx="14"/>
+    </clipPath>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .sans  { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono  { font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
+
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.82); }
+      }
+      @keyframes packetDown {
+        0%   { opacity: 0; transform: translateY(0px); }
+        15%  { opacity: 1; }
+        85%  { opacity: 1; }
+        100% { opacity: 0; transform: translateY(22px); }
+      }
+      @keyframes packetDown2 {
+        0%   { opacity: 0; transform: translateY(0px); }
+        15%  { opacity: 1; }
+        85%  { opacity: 1; }
+        100% { opacity: 0; transform: translateY(22px); }
+      }
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 0.9; }
+        50%, 100% { opacity: 0; }
+      }
+      .live-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseDot 2.8s ease-in-out infinite;
+      }
+      .pkt-1 { animation: packetDown 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .pkt-2 { animation: packetDown2 2.6s cubic-bezier(0.4, 0, 0.2, 1) 1.3s infinite; }
+      .cursor { animation: blinkCursor 1.2s step-end infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Canvas -->
+    <rect width="880" height="260" fill="#FAF6F0"/>
+    <rect x="564" y="42" width="316" height="218" fill="url(#dots)"/>
+    <rect width="880" height="260" fill="url(#glow)"/>
+
+    <!-- Subtle top hairline bar -->
+    <line x1="0" y1="42" x2="880" y2="42" stroke="#E5DBD0" stroke-width="1"/>
+    <!-- Vertical divider -->
+    <line x1="564" y1="42" x2="564" y2="260" stroke="#E5DBD0" stroke-width="1"/>
+
+    <!-- Top Metadata Strip -->
+    <circle class="live-dot" cx="30" cy="21" r="3.5" fill="#2D6A4F"/>
+    <text x="42" y="24.5" class="mono" font-size="10.5" fill="#6F6258" letter-spacing="0.9">HYDERABAD, INDIA · IST (UTC+5:30)</text>
+
+    <text x="852" y="24.5" text-anchor="end" class="mono" font-size="10.5" fill="#8C7E73" letter-spacing="0.9">SAMBIT003 / PROFILE</text>
+
+    <!-- Left Editorial Column -->
+    <text x="28" y="76" class="mono" font-size="10.5" font-weight="600" fill="#C46333" letter-spacing="1.4">MACHINE LEARNING ENGINEER · SUPERALIGN</text>
+
+    <text x="28" y="122" class="serif" font-size="38" font-weight="500" fill="#1F1A16" letter-spacing="-0.6">Sambit Chakraborty</text>
+    <rect x="28" y="135" width="72" height="2" rx="1" fill="url(#accentLine)"/>
+
+    <text x="28" y="164" class="sans" font-size="14" fill="#4D423A">Designing fault-tolerant, high-performance systems end to end —</text>
+    <text x="28" y="185" class="sans" font-size="14" fill="#4D423A">spanning LLM research, inference engines, kernels, and distributed backends.</text>
+
+    <!-- Bottom Motto Pill -->
+    <rect x="28" y="208" width="508" height="32" rx="7" fill="#F2EBE2" stroke="#E2D6C8" stroke-width="1"/>
+    <text x="42" y="228" class="mono" font-size="11.5" fill="#C46333">›</text>
+    <text x="56" y="228" class="mono" font-size="11.2" fill="#594C42">Middle-out design: anchor the core, keep the edges replaceable.</text>
+    <rect class="cursor" x="484" y="218" width="6" height="12" rx="1" fill="#C46333"/>
+
+    <!-- Right Architectural Schematic -->
+    <text x="588" y="68" class="mono" font-size="9.5" font-weight="600" fill="#7D7066" letter-spacing="1.3">END-TO-END SYSTEMS STACK</text>
+    <text x="852" y="68" text-anchor="end" class="mono" font-size="9.5" fill="#2D6A4F" letter-spacing="0.6">DETERMINISTIC</text>
+
+    <!-- Node 1: Model R&D -->
+    <rect x="588" y="80" width="264" height="40" rx="8" fill="#FFFFFF" stroke="#E2D7CB" stroke-width="1"/>
+    <rect x="588" y="80" width="3" height="40" rx="1.5" fill="#C46333"/>
+    <text x="603" y="97" class="mono" font-size="10.5" font-weight="600" fill="#1F1A16" letter-spacing="0.5">01 · MODEL R&amp;D</text>
+    <text x="603" y="112" class="mono" font-size="9.5" fill="#6E6157">PyTorch · JAX · DPO · RLHF</text>
+    <rect x="802" y="91" width="38" height="18" rx="4" fill="#F9EDE6" stroke="#EBCBB9" stroke-width="0.8"/>
+    <text x="821" y="103" text-anchor="middle" class="mono" font-size="8.5" fill="#B55427">TRAIN</text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="720" y1="120" x2="720" y2="142" stroke="#CFC2B4" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+    <circle class="pkt-1" cx="720" cy="120" r="2.6" fill="#C46333"/>
+
+    <!-- Node 2: Inference & Kernels -->
+    <rect x="588" y="142" width="264" height="40" rx="8" fill="#FFFFFF" stroke="#E2D7CB" stroke-width="1"/>
+    <rect x="588" y="142" width="3" height="40" rx="1.5" fill="#B5653B"/>
+    <text x="603" y="159" class="mono" font-size="10.5" font-weight="600" fill="#1F1A16" letter-spacing="0.5">02 · KERNELS &amp; INFERENCE</text>
+    <text x="603" y="174" class="mono" font-size="9.5" fill="#6E6157">C++20 · CUDA · Triton · ONNX</text>
+    <rect x="802" y="153" width="38" height="18" rx="4" fill="#F8EEE8" stroke="#E7CEBF" stroke-width="0.8"/>
+    <text x="821" y="165" text-anchor="middle" class="mono" font-size="8.5" fill="#B55427">METAL</text>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="720" y1="182" x2="720" y2="204" stroke="#CFC2B4" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+    <circle class="pkt-2" cx="720" cy="182" r="2.6" fill="#2D6A4F"/>
+
+    <!-- Node 3: Distributed Runtime -->
+    <rect x="588" y="204" width="264" height="40" rx="8" fill="#FFFFFF" stroke="#E2D7CB" stroke-width="1"/>
+    <rect x="588" y="204" width="3" height="40" rx="1.5" fill="#2D6A4F"/>
+    <text x="603" y="221" class="mono" font-size="10.5" font-weight="600" fill="#1F1A16" letter-spacing="0.5">03 · SYSTEMS &amp; SERVING</text>
+    <text x="603" y="236" class="mono" font-size="9.5" fill="#6E6157">Rust · Go · gRPC · Kafka · K8s</text>
+    <rect x="802" y="215" width="38" height="18" rx="4" fill="#E9F3EE" stroke="#C1DDD0" stroke-width="0.8"/>
+    <text x="821" y="227" text-anchor="middle" class="mono" font-size="8.5" fill="#2D6A4F">SERVE</text>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.5" y="0.5" width="879" height="259" rx="14" stroke="#E5DBD0" stroke-width="1"/>
+</svg>
