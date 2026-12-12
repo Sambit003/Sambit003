@@ -6,12 +6,12 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://superalign.ai"><img src="https://img.shields.io/badge/SuperAlign-ML_Engineer-C46333?style=flat-square&labelColor=1C1815" alt="SuperAlign" /></a>
-  <a href="https://www.linkedin.com/in/sambit-chakraborty-509343248"><img src="https://img.shields.io/badge/LinkedIn-Sambit_Chakraborty-2B241F?style=flat-square&labelColor=1C1815" alt="LinkedIn" /></a>
-  <a href="https://huggingface.co/sambitchakhf03"><img src="https://img.shields.io/badge/Hugging_Face-@sambitchakhf03-2B241F?style=flat-square&labelColor=1C1815" alt="Hugging Face" /></a>
-  <a href="https://x.com/SambitChakrabo8"><img src="https://img.shields.io/badge/X-@SambitChakrabo8-2B241F?style=flat-square&labelColor=1C1815" alt="X" /></a>
-  <a href="mailto:smbtchakraborty@gmail.com"><img src="https://img.shields.io/badge/Email-smbtchakraborty@gmail.com-2B241F?style=flat-square&labelColor=1C1815" alt="Email" /></a>
+<p align="left">
+  <a href="https://superalign.ai">SuperAlign ↗</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/sambit-chakraborty-509343248">LinkedIn ↗</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/sambitchakhf03">Hugging Face ↗</a> &nbsp;·&nbsp;
+  <a href="https://x.com/SambitChakrabo8">X ↗</a> &nbsp;·&nbsp;
+  <a href="mailto:smbtchakraborty@gmail.com">smbtchakraborty@gmail.com</a>
 </p>
 
 ---

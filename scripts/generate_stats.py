@@ -9,7 +9,6 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
-import math
 import os
 import sys
 import urllib.error
@@ -21,6 +20,8 @@ TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
 EXCLUDED_LANGS = {
     "HTML",
     "CSS",
@@ -31,6 +32,21 @@ EXCLUDED_LANGS = {
     "Jupyter Notebook",
     "Batchfile",
     "Rich Text Format",
+}
+
+SHORT_LANG_NAMES = {
+    "TypeScript": "TS",
+    "JavaScript": "JS",
+    "Python": "Py",
+    "PowerShell": "PS",
+}
+
+LEVEL_INDEX = {
+    "NONE": 0,
+    "FIRST_QUARTILE": 1,
+    "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3,
+    "FOURTH_QUARTILE": 4,
 }
 
 GRAPHQL_QUERY = """
@@ -45,7 +61,7 @@ query($login: String!) {
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
-            node { name color }
+            node { name }
           }
         }
       }
@@ -54,15 +70,13 @@ query($login: String!) {
       totalCount
     }
     contributionsCollection {
-      totalCommitContributions
-      totalPullRequestContributions
-      totalIssueContributions
       contributionCalendar {
         totalContributions
         weeks {
           contributionDays {
             date
             contributionCount
+            contributionLevel
           }
         }
       }
@@ -73,63 +87,27 @@ query($login: String!) {
 
 THEMES = {
     "dark": {
-        "bg": "#141210",
-        "surface": "#1C1815",
-        "border": "#2D2622",
-        "hairline": "#28221E",
-        "text": "#F5EFE8",
-        "text_sec": "#C7BBB0",
-        "muted": "#8C7E72",
-        "accent": "#E89B5B",
-        "accent_soft": "#593B23",
-        "green": "#6BB587",
-        "bar_zero": "#27211D",
-        "bar_mid": "#9E6439",
-        "bar_hi": "#E89B5B",
-        "bar_peak": "#6BB587",
-        "glow": "#E89B5B",
-        "glow_opacity": "0.09",
+        "hairline": "#262C36",
+        "text": "#E6EDF3",
+        "text_sec": "#8B949E",
+        "muted": "#6E7681",
+        "accent": "#E29B6B",
+        "cell_zero": "#161B22",
+        "cell_zero_stroke": "#21262D",
+        "heatmap": ["#161B22", "#4B2F21", "#7D4930", "#B26B46", "#E29B6B"],
+        # Tonal monochrome-to-terracotta ramp for language bar
+        "lang_ramp": ["#E29B6B", "#A27C64", "#7D8590", "#5C6570", "#48505A"],
     },
     "light": {
-        "bg": "#FAF6F0",
-        "surface": "#FFFFFF",
-        "border": "#E5DBD0",
-        "hairline": "#E5DBD0",
-        "text": "#1F1A16",
-        "text_sec": "#4D423A",
-        "muted": "#7D7066",
+        "hairline": "#E5E7EB",
+        "text": "#1F2328",
+        "text_sec": "#57606A",
+        "muted": "#8C959F",
         "accent": "#C46333",
-        "accent_soft": "#EBCBB9",
-        "green": "#2D6A4F",
-        "bar_zero": "#EAE1D6",
-        "bar_mid": "#D89A77",
-        "bar_hi": "#C46333",
-        "bar_peak": "#2D6A4F",
-        "glow": "#C46333",
-        "glow_opacity": "0.06",
-    },
-}
-
-LANG_COLOR_OVERRIDES = {
-    "dark": {
-        "C": "#9AA5B1",
-        "C++": "#E87A90",
-        "Go": "#4CC3E0",
-        "TypeScript": "#5B9EE8",
-        "Python": "#E2B55A",
-        "Rust": "#DEA584",
-        "Shell": "#8CD790",
-        "Java": "#D8965A",
-    },
-    "light": {
-        "C": "#5C6670",
-        "C++": "#C94A67",
-        "Go": "#008CB3",
-        "TypeScript": "#2B6CB0",
-        "Python": "#C28B21",
-        "Rust": "#B85D32",
-        "Shell": "#3F8E47",
-        "Java": "#B07219",
+        "cell_zero": "#F4F1EC",
+        "cell_zero_stroke": "#E6E0D8",
+        "heatmap": ["#F4F1EC", "#F0D5C4", "#E2AA8A", "#D38258", "#C46333"],
+        "lang_ramp": ["#C46333", "#9B7B68", "#6E7781", "#939DA8", "#B4BDC6"],
     },
 }
 
@@ -165,57 +143,39 @@ def compute_metrics(user: dict) -> dict:
     followers = user["followers"]["totalCount"]
     merged_prs = user["pullRequests"]["totalCount"]
 
-    cc = user["contributionsCollection"]
-    cal = cc["contributionCalendar"]
+    cal = user["contributionsCollection"]["contributionCalendar"]
     total_contribs = cal["totalContributions"]
-    commits = cc["totalCommitContributions"]
-    prs = cc["totalPullRequestContributions"]
-    issues = cc["totalIssueContributions"]
-
-    weeks = cal["weeks"]
+    weeks = cal["weeks"][-52:]
     days = [d for w in weeks for d in w["contributionDays"]]
-    active_days = sum(1 for d in days if d["contributionCount"] > 0)
 
-    best_streak = 0
-    cur = 0
+    active_days = 0
+    best_day = 0
+    longest_streak = 0
+    cur_streak = 0
     for d in days:
-        if d["contributionCount"] > 0:
-            cur += 1
-            best_streak = max(best_streak, cur)
+        cnt = d["contributionCount"]
+        if cnt > 0:
+            active_days += 1
+            cur_streak += 1
+            if cur_streak > longest_streak:
+                longest_streak = cur_streak
+            if cnt > best_day:
+                best_day = cnt
         else:
-            cur = 0
-
-    current_streak = 0
-    for idx, d in enumerate(reversed(days)):
-        if d["contributionCount"] > 0:
-            current_streak += 1
-        elif idx == 0:
-            continue
-        else:
-            break
-
-    weekly_26 = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks[-26:]]
+            cur_streak = 0
 
     lang_sizes: dict[str, int] = {}
-    lang_colors: dict[str, str] = {}
     for r in repos:
         for edge in r["languages"]["edges"]:
             name = edge["node"]["name"]
             if name in EXCLUDED_LANGS:
                 continue
             lang_sizes[name] = lang_sizes.get(name, 0) + edge["size"]
-            if name not in lang_colors and edge["node"].get("color"):
-                lang_colors[name] = edge["node"]["color"]
 
     total_bytes = sum(lang_sizes.values()) or 1
-    sorted_langs = sorted(lang_sizes.items(), key=lambda kv: -kv[1])[:6]
     top_langs = [
-        {
-            "name": name,
-            "pct": (size / total_bytes) * 100.0,
-            "color": lang_colors.get(name, "#888888"),
-        }
-        for name, size in sorted_langs
+        {"name": name, "pct": (size / total_bytes) * 100.0}
+        for name, size in sorted(lang_sizes.items(), key=lambda kv: -kv[1])[:5]
     ]
 
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -227,212 +187,171 @@ def compute_metrics(user: dict) -> dict:
         "total_stars": total_stars,
         "merged_prs": merged_prs,
         "total_contribs": total_contribs,
-        "commits": commits,
-        "prs": prs,
-        "issues": issues,
-        "best_streak": best_streak,
-        "current_streak": current_streak,
         "active_days": active_days,
-        "weekly_26": weekly_26,
+        "best_day": best_day,
+        "longest_streak": longest_streak,
+        "weeks": weeks,
         "top_langs": top_langs,
         "updated": updated,
     }
 
 
-def fmt_int(n: int) -> str:
-    return f"{n:,}"
+def build_month_labels(weeks: list[dict]) -> list[tuple[int, str]]:
+    labels: list[tuple[int, str]] = []
+    last_month = -1
+    total = len(weeks)
+    for idx, week in enumerate(weeks):
+        days = week["contributionDays"]
+        if not days:
+            continue
+        m = int(days[0]["date"][5:7]) - 1
+        if m == last_month:
+            continue
+        last_month = m
+        if idx == 0 and total > 1:
+            next_days = weeks[1]["contributionDays"]
+            if next_days and int(next_days[0]["date"][5:7]) - 1 != m:
+                continue
+        if idx >= total - 2:
+            continue
+        labels.append((idx, MONTH_NAMES[m]))
+    return labels
 
 
 def render_svg(metrics: dict, mode: str) -> str:
     t = THEMES[mode]
-    color_map = LANG_COLOR_OVERRIDES[mode]
+    weeks = metrics["weeks"]
+    n_weeks = len(weeks)
 
-    # Left column: 4 metric tiles (2x2 grid)
-    streak_value = f"{metrics['best_streak']}d"
-    streak_sub = (
-        f"{metrics['current_streak']}d current · {metrics['active_days']} active days"
-        if metrics["current_streak"] > 0
-        else f"{metrics['active_days']} active days / yr"
-    )
-    tiles = [
-        (
-            "CONTRIBUTIONS (1Y)",
-            fmt_int(metrics["total_contribs"]),
-            f"{metrics['commits']} commits · {metrics['prs']} PRs",
-            t["accent"],
-        ),
-        (
-            "MERGED PULL REQUESTS",
-            fmt_int(metrics["merged_prs"]),
-            "all-time merged on GitHub",
-            t["green"],
-        ),
-        (
-            "LONGEST STREAK",
-            streak_value,
-            streak_sub,
-            t["accent"],
-        ),
-        (
-            "STARS & FOLLOWERS",
-            fmt_int(metrics["total_stars"]),
-            f"{fmt_int(metrics['followers'])} followers · {metrics['public_repos']} repos",
-            t["green"],
-            True,
-        ),
-    ]
+    # Full-bleed 52-week grid spanning x=0..880
+    cell = 13.4
+    step = (880.0 - cell) / max(n_weeks - 1, 1)
+    grid_top = 56.0
 
-    tile_svg_parts: list[str] = []
-    positions = [(24, 58), (206, 58), (24, 160), (206, 160)]
-    for (x, y), tile in zip(positions, tiles):
-        label, val, sub, bar_col = tile[:4]
-        is_star = len(tile) > 4 and tile[4]
-        star_icon = ""
-        if is_star:
-            # Place a clean vector star glyph right after the numeric count
-            star_x = 14 + len(val) * 14.8 + 6
-            star_icon = (
-                f'<path transform="translate({star_x:.1f}, 40.5) scale(0.78)" '
-                f'd="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8z" '
-                f'fill="{t["accent"]}"/>'
-            )
-        tile_svg_parts.append(
-            f"""
-    <g transform="translate({x}, {y})">
-      <rect width="170" height="88" rx="9" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <rect x="0" y="14" width="2.5" height="16" rx="1.2" fill="{bar_col}"/>
-      <text x="14" y="25" class="mono" font-size="9" font-weight="600" fill="{t['muted']}" letter-spacing="0.9">{html.escape(label)}</text>
-      <text x="14" y="57" class="serif" font-size="26" font-weight="500" fill="{t['text']}" letter-spacing="-0.4">{html.escape(val)}</text>
-      {star_icon}
-      <text x="14" y="75" class="mono" font-size="9" fill="{t['muted']}">{html.escape(sub)}</text>
-    </g>"""
+    # Month labels
+    month_parts: list[str] = []
+    for w_idx, label in build_month_labels(weeks):
+        mx = w_idx * step
+        month_parts.append(
+            f'<text x="{mx:.1f}" y="45" class="mono" font-size="9.5" fill="{t["muted"]}">{label}</text>'
         )
 
-    # Right upper: Language segmented bar + 3x2 legend
-    bar_x = 420
-    bar_y = 82
-    bar_total_w = 432
-    bar_h = 9
-    gap = 2.5
+    # Heatmap cells
+    cell_parts: list[str] = []
+    for w_idx, week in enumerate(weeks):
+        cx = w_idx * step
+        for d_idx, day in enumerate(week["contributionDays"]):
+            cy = grid_top + d_idx * step
+            lvl = LEVEL_INDEX.get(day.get("contributionLevel", "NONE"), 0)
+            fill = t["heatmap"][lvl]
+            if lvl == 0:
+                cell_parts.append(
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" '
+                    f'fill="{fill}" stroke="{t["cell_zero_stroke"]}" stroke-width="0.7"/>'
+                )
+            else:
+                cell_parts.append(
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" fill="{fill}"/>'
+                )
 
+    # Legend swatches flush right of grid (y=183)
+    legend_y = 183
+    swatch_parts: list[str] = []
+    swatch_start = 784
+    for lvl in range(5):
+        sx = swatch_start + lvl * 13
+        fill = t["heatmap"][lvl]
+        stroke = f' stroke="{t["cell_zero_stroke"]}" stroke-width="0.7"' if lvl == 0 else ""
+        swatch_parts.append(
+            f'<rect x="{sx}" y="{legend_y}" width="10" height="10" rx="2.3" fill="{fill}"{stroke}/>'
+        )
+
+    # Bottom right tonal language bar
     langs = metrics["top_langs"]
+    bar_x = 468.0
+    bar_y = 240.0
+    bar_w = 412.0
+    bar_h = 4.5
+    gap = 2.5
     pct_sum = sum(l["pct"] for l in langs) or 100.0
-    usable_w = bar_total_w - gap * max(len(langs) - 1, 0)
+    usable_w = bar_w - gap * max(len(langs) - 1, 0)
 
     seg_parts: list[str] = []
-    cursor_x = float(bar_x)
-    for i, lang in enumerate(langs):
-        col = color_map.get(lang["name"], lang["color"])
-        raw_w = usable_w * (lang["pct"] / pct_sum)
-        w = max(raw_w, 6.0)
-        if i == len(langs) - 1:
-            w = max(bar_x + bar_total_w - cursor_x, 4.0)
+    cx = bar_x
+    for idx, lang in enumerate(langs):
+        col = t["lang_ramp"][min(idx, len(t["lang_ramp"]) - 1)]
+        w = max(usable_w * (lang["pct"] / pct_sum), 5.0)
+        if idx == len(langs) - 1:
+            w = max(bar_x + bar_w - cx, 4.0)
         seg_parts.append(
-            f'<rect x="{cursor_x:.1f}" y="{bar_y}" width="{w:.1f}" height="{bar_h}" rx="3.5" fill="{col}"/>'
+            f'<rect x="{cx:.1f}" y="{bar_y}" width="{w:.1f}" height="{bar_h}" rx="2.2" fill="{col}"/>'
         )
-        cursor_x += w + gap
+        cx += w + gap
 
-    legend_parts: list[str] = []
-    for i, lang in enumerate(langs):
-        col = color_map.get(lang["name"], lang["color"])
-        row = i // 3
-        col_idx = i % 3
-        lx = 420 + col_idx * 148
-        ly = 112 + row * 20
-        legend_parts.append(
-            f"""
-    <circle cx="{lx + 4}" cy="{ly - 3.5}" r="3.5" fill="{col}"/>
-    <text x="{lx + 14}" y="{ly}" class="sans" font-size="11" font-weight="500" fill="{t['text_sec']}">{html.escape(lang['name'])}</text>
-    <text x="{lx + 132}" y="{ly}" text-anchor="end" class="mono" font-size="10" fill="{t['muted']}">{lang['pct']:.1f}%</text>"""
-        )
+    # Clean inline monospace readout beneath language bar
+    lang_readout = "  ·  ".join(
+        f"{SHORT_LANG_NAMES.get(l['name'], l['name'])} {l['pct']:.1f}%" for l in langs
+    )
 
-    # Right lower: 26-week cadence bar chart
-    weekly = metrics["weekly_26"]
-    max_wk = max(weekly) if weekly else 1
-    max_wk = max(max_wk, 1)
-    chart_x = 420
-    chart_base_y = 228
-    chart_max_h = 46
-    bar_w = 11.5
-    step = 16.85  # 25*16.85 + 11.5 = 432.75
+    stats_summary = (
+        f"{metrics['active_days']} active days · peak {metrics['best_day']}/day · "
+        f"{metrics['longest_streak']}d streak"
+    )
 
-    cadence_parts: list[str] = []
-    for idx, cnt in enumerate(weekly):
-        bx = chart_x + idx * step
-        if cnt == 0:
-            bh = 3.5
-            fill = t["bar_zero"]
-        else:
-            ratio = math.sqrt(cnt / max_wk)
-            bh = max(6.0, ratio * chart_max_h)
-            if cnt == max_wk:
-                fill = t["bar_peak"]
-            elif ratio >= 0.55:
-                fill = t["bar_hi"]
-            else:
-                fill = t["bar_mid"]
-        by = chart_base_y - bh
-        cadence_parts.append(
-            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w}" height="{bh:.1f}" rx="2.8" fill="{fill}"/>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270" fill="none" role="img" aria-label="GitHub Telemetry for {html.escape(USERNAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="288" viewBox="0 0 880 288" fill="none" role="img" aria-label="GitHub Activity for {html.escape(USERNAME)}">
   <defs>
-    <radialGradient id="statsGlow" cx="85%" cy="20%" r="50%">
-      <stop offset="0%" stop-color="{t['glow']}" stop-opacity="{t['glow_opacity']}"/>
-      <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="statsClip">
-      <rect x="0.5" y="0.5" width="879" height="269" rx="14"/>
-    </clipPath>
     <style>
       .serif {{ font-family: Georgia, 'Times New Roman', Cambria, serif; }}
       .sans  {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
       .mono  {{ font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }}
-      @keyframes pulseLive {{
-        0%, 100% {{ opacity: 1; }}
-        50% {{ opacity: 0.35; }}
-      }}
-      .dot-live {{ animation: pulseLive 2.8s ease-in-out infinite; }}
     </style>
   </defs>
 
-  <g clip-path="url(#statsClip)">
-    <rect width="880" height="270" fill="{t['bg']}"/>
-    <rect width="880" height="270" fill="url(#statsGlow)"/>
+  <!-- Top hairline & editorial header -->
+  <line x1="0" y1="0.5" x2="880" y2="0.5" stroke="{t['hairline']}" stroke-width="1"/>
+  <text x="0" y="24" class="mono" font-size="11.5" fill="{t['text_sec']}">
+    <tspan font-weight="600" fill="{t['text']}">{metrics['total_contribs']:,}</tspan>
+    <tspan> contributions in the last year</tspan>
+  </text>
+  <text x="880" y="24" text-anchor="end" class="mono" font-size="10.5" fill="{t['muted']}">{html.escape(stats_summary)}</text>
 
-    <!-- Header hairline & column divider -->
-    <line x1="0" y1="40" x2="880" y2="40" stroke="{t['hairline']}" stroke-width="1"/>
-    <line x1="398" y1="40" x2="398" y2="270" stroke="{t['hairline']}" stroke-width="1"/>
+  <!-- 52-week single-hue heatmap -->
+  {"".join(month_parts)}
+  {"".join(cell_parts)}
 
-    <!-- Header bar -->
-    <text x="24" y="24" class="mono" font-size="10" font-weight="600" fill="{t['muted']}" letter-spacing="1.2">GITHUB TELEMETRY · @{html.escape(USERNAME.upper())}</text>
-    <circle class="dot-live" cx="678" cy="20.5" r="3" fill="{t['green']}"/>
-    <text x="856" y="24" text-anchor="end" class="mono" font-size="10" fill="{t['muted']}" letter-spacing="0.6">SYNCED {metrics['updated']} · DAILY</text>
+  <!-- Heatmap footer strip -->
+  <text x="0" y="191.5" class="mono" font-size="10" fill="{t['muted']}">@{html.escape(USERNAME)} · synced {metrics['updated']}</text>
+  <text x="776" y="191.5" text-anchor="end" class="mono" font-size="9.5" fill="{t['muted']}">Less</text>
+  {"".join(swatch_parts)}
+  <text x="880" y="191.5" text-anchor="end" class="mono" font-size="9.5" fill="{t['muted']}">More</text>
 
-    <!-- Left 2x2 Metric Grid -->
-    {"".join(tile_svg_parts)}
+  <!-- Ledger hairline divider -->
+  <line x1="0" y1="208.5" x2="880" y2="208.5" stroke="{t['hairline']}" stroke-width="1"/>
 
-    <!-- Right Upper: Language Footprint -->
-    <text x="420" y="68" class="mono" font-size="9.5" font-weight="600" fill="{t['muted']}" letter-spacing="1.1">LANGUAGE FOOTPRINT</text>
-    <text x="852" y="68" text-anchor="end" class="mono" font-size="9.5" fill="{t['muted']}" letter-spacing="0.6">OWNED PUBLIC CODEBASES</text>
-    {"".join(seg_parts)}
-    {"".join(legend_parts)}
+  <!-- Borderless editorial metrics ledger -->
+  <text x="0" y="229" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="1.0">MERGED PRS</text>
+  <text x="0" y="256" class="serif" font-size="23" font-weight="400" fill="{t['text']}">{metrics['merged_prs']:,}</text>
+  <text x="0" y="270" class="mono" font-size="9.5" fill="{t['muted']}">all-time</text>
 
-    <!-- Hairline divider inside right panel -->
-    <line x1="420" y1="150" x2="852" y2="150" stroke="{t['hairline']}" stroke-width="1"/>
+  <text x="150" y="229" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="1.0">STARS</text>
+  <text x="150" y="256" class="serif" font-size="23" font-weight="400" fill="{t['text']}">{metrics['total_stars']:,}</text>
+  <text x="150" y="270" class="mono" font-size="9.5" fill="{t['muted']}">{metrics['public_repos']} public repos</text>
 
-    <!-- Right Lower: 26-Week Contribution Cadence -->
-    <text x="420" y="170" class="mono" font-size="9.5" font-weight="600" fill="{t['muted']}" letter-spacing="1.1">26-WEEK CONTRIBUTION CADENCE</text>
-    <text x="852" y="170" text-anchor="end" class="mono" font-size="9.5" fill="{t['green']}" letter-spacing="0.6">PEAK {max_wk}/WK</text>
-    {"".join(cadence_parts)}
-    <line x1="420" y1="232" x2="852" y2="232" stroke="{t['hairline']}" stroke-width="1"/>
-    <text x="420" y="247" class="mono" font-size="8.5" fill="{t['muted']}" letter-spacing="0.6">6 MONTHS AGO</text>
-    <text x="636" y="247" text-anchor="middle" class="mono" font-size="8.5" fill="{t['muted']}" letter-spacing="0.6">3 MONTHS AGO</text>
-    <text x="852" y="247" text-anchor="end" class="mono" font-size="8.5" fill="{t['muted']}" letter-spacing="0.6">THIS WEEK</text>
-  </g>
+  <text x="300" y="229" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="1.0">FOLLOWERS</text>
+  <text x="300" y="256" class="serif" font-size="23" font-weight="400" fill="{t['text']}">{metrics['followers']:,}</text>
+  <text x="300" y="270" class="mono" font-size="9.5" fill="{t['muted']}">community</text>
 
-  <rect x="0.5" y="0.5" width="879" height="269" rx="14" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Subtle column rule -->
+  <line x1="440" y1="221" x2="440" y2="271" stroke="{t['hairline']}" stroke-width="1"/>
+
+  <!-- Tonal language footprint -->
+  <text x="468" y="229" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="1.0">LANGUAGE FOOTPRINT</text>
+  <text x="880" y="229" text-anchor="end" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="0.6">OWNED CODEBASES</text>
+  {"".join(seg_parts)}
+  <text x="468" y="264" class="mono" font-size="10" fill="{t['text_sec']}">{html.escape(lang_readout)}</text>
+
+  <!-- Bottom hairline -->
+  <line x1="0" y1="287.5" x2="880" y2="287.5" stroke="{t['hairline']}" stroke-width="1"/>
 </svg>
 """
 

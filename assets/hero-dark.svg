@@ -1,125 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" fill="none" role="img" aria-label="Sambit Chakraborty — Machine Learning Engineer at SuperAlign">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="244" viewBox="0 0 880 244" fill="none" role="img" aria-label="Sambit Chakraborty — Machine Learning Engineer at SuperAlign">
   <defs>
-    <radialGradient id="glow" cx="78%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#E89B5B" stop-opacity="0.14"/>
-      <stop offset="55%" stop-color="#E89B5B" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.9" fill="#3A312B" opacity="0.65"/>
-    </pattern>
-    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#E89B5B"/>
-      <stop offset="100%" stop-color="#E89B5B" stop-opacity="0"/>
+    <linearGradient id="curveFade" x1="620" y1="20" x2="880" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E29B6B" stop-opacity="0.04"/>
+      <stop offset="48%" stop-color="#E29B6B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#E29B6B" stop-opacity="0.05"/>
     </linearGradient>
-    <clipPath id="cardClip">
-      <rect x="0.5" y="0.5" width="879" height="259" rx="14"/>
-    </clipPath>
+    <linearGradient id="curveFadeMuted" x1="610" y1="30" x2="880" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B949E" stop-opacity="0.03"/>
+      <stop offset="50%" stop-color="#8B949E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#8B949E" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E29B6B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E29B6B" stop-opacity="0"/>
+    </radialGradient>
     <style>
       .serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
       .sans  { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
       .mono  { font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
-
-      @keyframes pulseDot {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.82); }
+      @keyframes breathe {
+        0%, 100% { opacity: 0.95; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.86); }
       }
-      @keyframes packetDown {
-        0%   { opacity: 0; transform: translateY(0px); }
-        15%  { opacity: 1; }
-        85%  { opacity: 1; }
-        100% { opacity: 0; transform: translateY(22px); }
-      }
-      @keyframes packetDown2 {
-        0%   { opacity: 0; transform: translateY(0px); }
-        15%  { opacity: 1; }
-        85%  { opacity: 1; }
-        100% { opacity: 0; transform: translateY(22px); }
-      }
-      @keyframes blinkCursor {
-        0%, 49% { opacity: 0.9; }
-        50%, 100% { opacity: 0; }
-      }
-      .live-dot {
+      .node-pulse {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pulseDot 2.8s ease-in-out infinite;
+        animation: breathe 4s ease-in-out infinite;
       }
-      .pkt-1 { animation: packetDown 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-      .pkt-2 { animation: packetDown2 2.6s cubic-bezier(0.4, 0, 0.2, 1) 1.3s infinite; }
-      .cursor { animation: blinkCursor 1.2s step-end infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <!-- Canvas -->
-    <rect width="880" height="260" fill="#141210"/>
-    <rect x="564" y="42" width="316" height="218" fill="url(#dots)"/>
-    <rect width="880" height="260" fill="url(#glow)"/>
+  <!-- Editorial top folio -->
+  <line x1="0" y1="32" x2="880" y2="32" stroke="#262C36" stroke-width="1"/>
+  <text x="0" y="19" class="mono" font-size="10" fill="#7D8590" letter-spacing="1.2">SAMBIT003 · HYDERABAD, IN</text>
+  <text x="880" y="19" text-anchor="end" class="mono" font-size="10" fill="#6E7681" letter-spacing="0.9">17.3850° N, 78.4867° E</text>
 
-    <!-- Subtle top hairline bar -->
-    <line x1="0" y1="42" x2="880" y2="42" stroke="#28221E" stroke-width="1"/>
-    <!-- Vertical divider between editorial copy and schematic -->
-    <line x1="564" y1="42" x2="564" y2="260" stroke="#28221E" stroke-width="1"/>
+  <!-- Quiet generative loss-contour / phase-curve engraving (right negative space) -->
+  <g aria-hidden="true">
+    <!-- Subtle architectural crosshairs -->
+    <line x1="766" y1="42" x2="766" y2="178" stroke="#262C36" stroke-width="0.75" stroke-dasharray="2 4"/>
+    <line x1="654" y1="110" x2="876" y2="110" stroke="#262C36" stroke-width="0.75" stroke-dasharray="2 4"/>
 
-    <!-- Top Metadata Strip -->
-    <circle class="live-dot" cx="30" cy="21" r="3.5" fill="#6BB587"/>
-    <text x="42" y="24.5" class="mono" font-size="10.5" fill="#9E9084" letter-spacing="0.9">HYDERABAD, INDIA · IST (UTC+5:30)</text>
+    <!-- Nested smooth parametric contour curves -->
+    <path d="M628 164 C664 156, 694 64, 766 64 C818 64, 838 118, 876 112" stroke="url(#curveFadeMuted)" stroke-width="0.9"/>
+    <path d="M636 172 C674 162, 706 76, 766 76 C810 76, 832 126, 876 122" stroke="url(#curveFadeMuted)" stroke-width="0.9"/>
+    <path d="M644 178 C684 168, 718 88, 766 88 C802 88, 826 134, 876 132" stroke="url(#curveFade)" stroke-width="1.15"/>
+    <path d="M654 182 C696 172, 730 100, 766 100 C795 100, 820 142, 876 142" stroke="url(#curveFadeMuted)" stroke-width="0.9"/>
+    <path d="M666 184 C708 176, 740 112, 766 112 C790 112, 816 148, 876 150" stroke="url(#curveFadeMuted)" stroke-width="0.8"/>
 
-    <text x="852" y="24.5" text-anchor="end" class="mono" font-size="10.5" fill="#786B60" letter-spacing="0.9">SAMBIT003 / PROFILE</text>
+    <!-- Minimal concentric saddle rings -->
+    <ellipse cx="766" cy="110" rx="58" ry="26" stroke="#30363D" stroke-width="0.75" transform="rotate(-11 766 110)"/>
+    <ellipse cx="766" cy="110" rx="34" ry="15" stroke="#484F58" stroke-width="0.75" transform="rotate(-11 766 110)"/>
+    <ellipse cx="766" cy="110" rx="14" ry="6.5" stroke="#E29B6B" stroke-opacity="0.55" stroke-width="0.85" transform="rotate(-11 766 110)"/>
 
-    <!-- Left Editorial Column -->
-    <text x="28" y="76" class="mono" font-size="10.5" font-weight="600" fill="#E89B5B" letter-spacing="1.4">MACHINE LEARNING ENGINEER · SUPERALIGN</text>
+    <!-- Single quiet optimum dot -->
+    <circle cx="766" cy="110" r="14" fill="url(#nodeGlow)"/>
+    <circle class="node-pulse" cx="766" cy="110" r="2.8" fill="#E29B6B"/>
 
-    <text x="28" y="122" class="serif" font-size="38" font-weight="500" fill="#F5EFE8" letter-spacing="-0.6">Sambit Chakraborty</text>
-    <rect x="28" y="135" width="72" height="2" rx="1" fill="url(#accentLine)"/>
-
-    <text x="28" y="164" class="sans" font-size="14" fill="#C7BBB0">Designing fault-tolerant, high-performance systems end to end —</text>
-    <text x="28" y="185" class="sans" font-size="14" fill="#C7BBB0">spanning LLM research, inference engines, kernels, and distributed backends.</text>
-
-    <!-- Bottom Motto Pill -->
-    <rect x="28" y="208" width="508" height="32" rx="7" fill="#1C1815" stroke="#2C2520" stroke-width="1"/>
-    <text x="42" y="228" class="mono" font-size="11.5" fill="#E89B5B">›</text>
-    <text x="56" y="228" class="mono" font-size="11.2" fill="#A99B8E">Middle-out design: anchor the core, keep the edges replaceable.</text>
-    <rect class="cursor" x="484" y="218" width="6" height="12" rx="1" fill="#E89B5B"/>
-
-    <!-- Right Architectural Schematic -->
-    <text x="588" y="68" class="mono" font-size="9.5" font-weight="600" fill="#8C7E72" letter-spacing="1.3">END-TO-END SYSTEMS STACK</text>
-    <text x="852" y="68" text-anchor="end" class="mono" font-size="9.5" fill="#6BB587" letter-spacing="0.6">DETERMINISTIC</text>
-
-    <!-- Node 1: Model R&D -->
-    <rect x="588" y="80" width="264" height="40" rx="8" fill="#1C1815" stroke="#332B25" stroke-width="1"/>
-    <rect x="588" y="80" width="3" height="40" rx="1.5" fill="#E89B5B"/>
-    <text x="603" y="97" class="mono" font-size="10.5" font-weight="600" fill="#F5EFE8" letter-spacing="0.5">01 · MODEL R&amp;D</text>
-    <text x="603" y="112" class="mono" font-size="9.5" fill="#9E9084">PyTorch · JAX · DPO · RLHF</text>
-    <rect x="802" y="91" width="38" height="18" rx="4" fill="#2A2018" stroke="#473424" stroke-width="0.8"/>
-    <text x="821" y="103" text-anchor="middle" class="mono" font-size="8.5" fill="#E89B5B">TRAIN</text>
-
-    <!-- Connector 1 -> 2 -->
-    <line x1="720" y1="120" x2="720" y2="142" stroke="#3B312A" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
-    <circle class="pkt-1" cx="720" cy="120" r="2.6" fill="#E89B5B"/>
-
-    <!-- Node 2: Inference & Kernels -->
-    <rect x="588" y="142" width="264" height="40" rx="8" fill="#1C1815" stroke="#332B25" stroke-width="1"/>
-    <rect x="588" y="142" width="3" height="40" rx="1.5" fill="#D4845A"/>
-    <text x="603" y="159" class="mono" font-size="10.5" font-weight="600" fill="#F5EFE8" letter-spacing="0.5">02 · KERNELS &amp; INFERENCE</text>
-    <text x="603" y="174" class="mono" font-size="9.5" fill="#9E9084">C++20 · CUDA · Triton · ONNX</text>
-    <rect x="802" y="153" width="38" height="18" rx="4" fill="#261F1B" stroke="#42332A" stroke-width="0.8"/>
-    <text x="821" y="165" text-anchor="middle" class="mono" font-size="8.5" fill="#E89B5B">METAL</text>
-
-    <!-- Connector 2 -> 3 -->
-    <line x1="720" y1="182" x2="720" y2="204" stroke="#3B312A" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
-    <circle class="pkt-2" cx="720" cy="182" r="2.6" fill="#6BB587"/>
-
-    <!-- Node 3: Distributed Runtime -->
-    <rect x="588" y="204" width="264" height="40" rx="8" fill="#1C1815" stroke="#332B25" stroke-width="1"/>
-    <rect x="588" y="204" width="3" height="40" rx="1.5" fill="#6BB587"/>
-    <text x="603" y="221" class="mono" font-size="10.5" font-weight="600" fill="#F5EFE8" letter-spacing="0.5">03 · SYSTEMS &amp; SERVING</text>
-    <text x="603" y="236" class="mono" font-size="9.5" fill="#9E9084">Rust · Go · gRPC · Kafka · K8s</text>
-    <rect x="802" y="215" width="38" height="18" rx="4" fill="#18261E" stroke="#294635" stroke-width="0.8"/>
-    <text x="821" y="227" text-anchor="middle" class="mono" font-size="8.5" fill="#6BB587">SERVE</text>
+    <!-- Tiny coordinate caption -->
+    <text x="880" y="180" text-anchor="end" class="mono" font-size="8.5" fill="#484F58" letter-spacing="0.8">min f(x) · O(1) mem</text>
   </g>
 
-  <!-- Crisp outer border -->
-  <rect x="0.5" y="0.5" width="879" height="259" rx="14" stroke="#2D2622" stroke-width="1"/>
+  <!-- Main Editorial Typography -->
+  <text x="0" y="84" class="serif" font-size="35" font-weight="400" fill="#E6EDF3" letter-spacing="-0.6">Sambit Chakraborty,</text>
+  <text x="0" y="128" class="serif" font-size="35" font-weight="400" fill="#8B949E" letter-spacing="-0.6">
+    a <tspan font-style="italic" fill="#E29B6B">Machine Learning Engineer</tspan>
+    <tspan fill="#8B949E"> at </tspan>
+    <tspan fill="#E6EDF3">SuperAlign</tspan><tspan fill="#8B949E">.</tspan>
+  </text>
+
+  <!-- Concise editorial lead -->
+  <text x="0" y="166" class="sans" font-size="14.5" fill="#8B949E">Fault-tolerant systems, language model R&amp;D, inference engines, and kernels —</text>
+  <text x="0" y="187" class="sans" font-size="14.5" fill="#8B949E">kept close to hardware budgets, cache locality, and deterministic I/O.</text>
+
+  <!-- Bottom hairline colophon -->
+  <line x1="0" y1="210" x2="880" y2="210" stroke="#262C36" stroke-width="1"/>
+  <text x="0" y="230" class="mono" font-size="11" fill="#E29B6B">›</text>
+  <text x="14" y="230" class="mono" font-size="11" fill="#7D8590">Middle-out design: anchor the core, keep the edges replaceable.</text>
+  <text x="880" y="230" text-anchor="end" class="mono" font-size="10.5" fill="#6E7681" letter-spacing="0.4">C++20 · Rust · Go · Python</text>
 </svg>
