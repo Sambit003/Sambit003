@@ -96,8 +96,14 @@ THEMES = {
         "cell_zero_stroke": "#21262D",
         "heatmap": ["#161B22", "#4B2F21", "#7D4930", "#B26B46", "#E29B6B"],
         "lang_ramp": ["#E29B6B", "#A27C64", "#7D8590", "#5C6570", "#48505A"],
+        "scan_tail": "#E29B6B",
+        "scan_tail_op": "0.06",
+        "scan_edge": "#E29B6B",
+        "scan_edge_op": "0.18",
+        "scan_line_op": "0.42",
+        "glint": "#FFF2E6",
         "sheen": "#FFF2E6",
-        "sheen_opacity": "0.45",
+        "sheen_opacity": "0.52",
     },
     "light": {
         "hairline": "#E5E7EB",
@@ -109,8 +115,14 @@ THEMES = {
         "cell_zero_stroke": "#E6E0D8",
         "heatmap": ["#F4F1EC", "#F0D5C4", "#E2AA8A", "#D38258", "#C46333"],
         "lang_ramp": ["#C46333", "#9B7B68", "#6E7781", "#939DA8", "#B4BDC6"],
+        "scan_tail": "#C46333",
+        "scan_tail_op": "0.05",
+        "scan_edge": "#C46333",
+        "scan_edge_op": "0.14",
+        "scan_line_op": "0.34",
+        "glint": "#FFFFFF",
         "sheen": "#FFFFFF",
-        "sheen_opacity": "0.65",
+        "sheen_opacity": "0.7",
     },
 }
 
@@ -229,6 +241,17 @@ def render_svg(metrics: dict, mode: str) -> str:
     cell = 13.4
     step = (880.0 - cell) / max(n_weeks - 1, 1)
     grid_top = 56.0
+    grid_height = 6 * step + cell
+
+    # Unified 6.5s choreography:
+    # 0.00s .. 4.03s (0%..62%): scanline beam travels x = -72 -> +890 (leading edge at x+66: -6 -> +956)
+    # 4.03s .. 5.46s (62%..84%): language bar sheen sweeps left -> right
+    # 5.46s .. 6.50s (84%..100%): calm pause
+    cycle_s = 6.5
+    sweep_s = cycle_s * 0.62
+    lead_start = -6.0
+    lead_end = 956.0
+    beam_vel = (lead_end - lead_start) / sweep_s  # px/sec
 
     # Month labels
     month_parts: list[str] = []
@@ -238,37 +261,40 @@ def render_svg(metrics: dict, mode: str) -> str:
             f'<text x="{mx:.1f}" y="45" class="mono" font-size="9.5" fill="{t["muted"]}">{label}</text>'
         )
 
-    # Heatmap columns with continuous calm left-to-right tidal wave (visible whenever scrolled into view)
-    week_groups: list[str] = []
-    ember_idx = 0
+    # Full-contrast cells; active cells gently swell & glint right as the scan beam crosses their column
+    zero_cells: list[str] = []
+    active_cells: list[str] = []
+    glint_cells: list[str] = []
+
     for w_idx, week in enumerate(weeks):
         cx = w_idx * step
-        # Negative stagger across 6.4s cycle keeps the wave smoothly gliding left -> right continuously
-        wave_delay = -(6.4 - (w_idx * 0.055))
-        rects: list[str] = []
+        col_center = cx + cell * 0.5
+        t_hit = (col_center - lead_start) / beam_vel
+        # Start blip 0.14s before beam center hits so peak scale(1.22) lands right on contact
+        delay_s = t_hit - 0.14
+
         for d_idx, day in enumerate(week["contributionDays"]):
             cy = grid_top + d_idx * step
             lvl = LEVEL_INDEX.get(day.get("contributionLevel", "NONE"), 0)
             fill = t["heatmap"][lvl]
             if lvl == 0:
-                rects.append(
+                zero_cells.append(
                     f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" '
                     f'fill="{fill}" stroke="{t["cell_zero_stroke"]}" stroke-width="0.7"/>'
                 )
-            elif lvl >= 3:
-                phase_s = -(ember_idx % 6) * 0.65
-                ember_idx += 1
-                rects.append(
-                    f'<rect class="ember" style="animation-delay:{phase_s:.2f}s" '
+            else:
+                # Tiny vertical cascade (14ms/row) makes each active column ripple organically under the beam
+                row_delay = delay_s + d_idx * 0.014
+                cls = "cell-hi" if lvl >= 3 else "cell-act"
+                active_cells.append(
+                    f'<rect class="{cls}" style="animation-delay:{row_delay:.2f}s" '
                     f'x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" fill="{fill}"/>'
                 )
-            else:
-                rects.append(
-                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" fill="{fill}"/>'
-                )
-        week_groups.append(
-            f'<g class="wk" style="animation-delay:{wave_delay:.2f}s">{"".join(rects)}</g>'
-        )
+                if lvl >= 3:
+                    glint_cells.append(
+                        f'<rect class="cell-glint" style="animation-delay:{row_delay:.2f}s" '
+                        f'x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" fill="{t["glint"]}"/>'
+                    )
 
     # Legend swatches flush right of grid (y=183)
     legend_y = 183
@@ -315,9 +341,17 @@ def render_svg(metrics: dict, mode: str) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="288" viewBox="0 0 880 288" fill="none" role="img" aria-label="GitHub Activity for {html.escape(USERNAME)}">
   <defs>
+    <clipPath id="gridClip">
+      <rect x="-2" y="{grid_top - 3:.1f}" width="884" height="{grid_height + 6:.1f}" rx="4"/>
+    </clipPath>
     <clipPath id="langBarClip">
       <rect x="468" y="239" width="412" height="6.5" rx="2.2"/>
     </clipPath>
+    <linearGradient id="scanTailGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['scan_tail']}" stop-opacity="0"/>
+      <stop offset="72%" stop-color="{t['scan_tail']}" stop-opacity="{t['scan_tail_op']}"/>
+      <stop offset="100%" stop-color="{t['scan_edge']}" stop-opacity="{t['scan_edge_op']}"/>
+    </linearGradient>
     <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t['sheen']}" stop-opacity="0"/>
       <stop offset="50%" stop-color="{t['sheen']}" stop-opacity="{t['sheen_opacity']}"/>
@@ -328,36 +362,73 @@ def render_svg(metrics: dict, mode: str) -> str:
       .sans  {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
       .mono  {{ font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }}
 
-      /* Calm continuous left-to-right tidal wave across the 52 weeks */
-      @keyframes weekWave {{
-        0%, 100% {{ opacity: 0.72; }}
-        18%      {{ opacity: 1; }}
-        36%      {{ opacity: 0.72; }}
+      /* 0%..62%: linear scanline across all 52 weeks; 62%..100%: parked offscreen */
+      @keyframes gridScan {{
+        0%   {{ transform: translateX(-72px); opacity: 0; }}
+        3%   {{ opacity: 1; }}
+        59%  {{ opacity: 1; }}
+        62%  {{ transform: translateX(890px); opacity: 0; }}
+        100% {{ transform: translateX(890px); opacity: 0; }}
       }}
 
-      /* Warm ember shimmer on peak contribution days */
-      @keyframes emberPulse {{
-        0%, 100% {{ opacity: 1; }}
-        50%      {{ opacity: 0.52; }}
+      /* Tactile micro-swell on active cells synchronized to beam contact */
+      @keyframes cellSwell {{
+        0%   {{ transform: scale(1); }}
+        2.4% {{ transform: scale(1.16); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }}
+        8%   {{ transform: scale(1); }}
+        100% {{ transform: scale(1); }}
       }}
 
-      /* Subtle light sheen gliding across the tonal language bar */
+      @keyframes cellSwellHi {{
+        0%   {{ transform: scale(1); }}
+        2.4% {{ transform: scale(1.24); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }}
+        8.5% {{ transform: scale(1); }}
+        100% {{ transform: scale(1); }}
+      }}
+
+      /* Brief luminous specular glint on Level 3/4 peak cells as the beam passes */
+      @keyframes peakGlint {{
+        0%   {{ opacity: 0; transform: scale(1); }}
+        2.4% {{ opacity: 0.42; transform: scale(1.24); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }}
+        8.5% {{ opacity: 0; transform: scale(1); }}
+        100% {{ opacity: 0; transform: scale(1); }}
+      }}
+
+      /* Language bar sheen runs right after the grid scan (62%..84%) */
       @keyframes sheenSweep {{
-        0%   {{ transform: translateX(-110px); }}
-        42%  {{ transform: translateX(460px); }}
-        100% {{ transform: translateX(460px); }}
+        0%, 60% {{ transform: translateX(-110px); }}
+        84%     {{ transform: translateX(460px); }}
+        100%    {{ transform: translateX(460px); }}
       }}
 
-      /* Live sync indicator halo */
       @keyframes syncPing {{
         0%   {{ opacity: 0.75; transform: scale(1); }}
         80%  {{ opacity: 0; transform: scale(2.8); }}
         100% {{ opacity: 0; transform: scale(2.8); }}
       }}
 
-      .wk {{ animation: weekWave 6.4s ease-in-out infinite; }}
-      .ember {{ animation: emberPulse 3.6s ease-in-out infinite; }}
-      .bar-sheen {{ animation: sheenSweep 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
+      .scan-beam {{
+        animation: gridScan {cycle_s:.1f}s linear infinite;
+      }}
+      .cell-act {{
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cellSwell {cycle_s:.1f}s linear infinite;
+      }}
+      .cell-hi {{
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cellSwellHi {cycle_s:.1f}s linear infinite;
+      }}
+      .cell-glint {{
+        transform-box: fill-box;
+        transform-origin: center;
+        opacity: 0;
+        animation: peakGlint {cycle_s:.1f}s linear infinite;
+      }}
+      .bar-sheen {{
+        animation: sheenSweep {cycle_s:.1f}s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      }}
       .sync-halo {{
         transform-box: fill-box;
         transform-origin: center;
@@ -365,9 +436,8 @@ def render_svg(metrics: dict, mode: str) -> str:
       }}
 
       @media (prefers-reduced-motion: reduce) {{
-        .wk, .ember, .bar-sheen, .sync-halo {{ animation: none; }}
-        .wk {{ opacity: 1; }}
-        .bar-sheen, .sync-halo {{ opacity: 0; }}
+        .scan-beam, .cell-act, .cell-hi, .cell-glint, .bar-sheen, .sync-halo {{ animation: none; }}
+        .scan-beam, .cell-glint, .bar-sheen, .sync-halo {{ opacity: 0; }}
       }}
     </style>
   </defs>
@@ -380,9 +450,17 @@ def render_svg(metrics: dict, mode: str) -> str:
   </text>
   <text x="880" y="24" text-anchor="end" class="mono" font-size="10.5" fill="{t['muted']}">{html.escape(stats_summary)}</text>
 
-  <!-- 52-week single-hue heatmap -->
+  <!-- 52-week full-contrast heatmap + synchronized scanline -->
   {"".join(month_parts)}
-  {"".join(week_groups)}
+  {"".join(zero_cells)}
+  <g clip-path="url(#gridClip)">
+    <g class="scan-beam">
+      <rect x="0" y="{grid_top - 2:.1f}" width="66" height="{grid_height + 4:.1f}" fill="url(#scanTailGrad)"/>
+      <line x1="66" y1="{grid_top - 2:.1f}" x2="66" y2="{grid_top + grid_height + 2:.1f}" stroke="{t['scan_edge']}" stroke-opacity="{t['scan_line_op']}" stroke-width="1"/>
+    </g>
+  </g>
+  {"".join(active_cells)}
+  {"".join(glint_cells)}
 
   <!-- Heatmap footer strip -->
   <circle class="sync-halo" cx="7" cy="188" r="2.4" fill="none" stroke="{t['accent']}" stroke-width="0.9"/>
@@ -409,7 +487,7 @@ def render_svg(metrics: dict, mode: str) -> str:
   <!-- Subtle column rule -->
   <line x1="440" y1="221" x2="440" y2="271" stroke="{t['hairline']}" stroke-width="1"/>
 
-  <!-- Tonal language footprint with ambient sheen sweep -->
+  <!-- Tonal language footprint with choreographed sheen sweep -->
   <text x="468" y="229" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="1.0">LANGUAGE FOOTPRINT</text>
   <text x="880" y="229" text-anchor="end" class="mono" font-size="9" fill="{t['muted']}" letter-spacing="0.6">OWNED CODEBASES</text>
   <g clip-path="url(#langBarClip)">
